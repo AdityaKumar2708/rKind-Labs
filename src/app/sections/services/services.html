@@ -1,0 +1,73 @@
+<section class="services-section" id="services">
+    <div class="services-container">
+
+        <!-- Section Heading -->
+        <div class="section-heading">
+
+            <div class="section-label">
+                <span></span>
+                WHAT WE DO
+            </div>
+
+            <div class="heading-content">
+                <h2>
+                    Technology solutions<br />
+                    <span class="gradient-text">built around your needs.</span>
+                </h2>
+
+                <p>
+                    We combine technical expertise and practical thinking
+                    to build digital solutions that help businesses move forward.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+
+            @for (service of services; track service.number) {
+            <article class="service-card">
+
+                <div class="card-top">
+                    <span class="service-number">{{ service.number }}</span>
+
+                    <div class="service-icon" [class]="service.theme">
+                        {{ service.icon }}
+                    </div>
+                </div>
+
+                <h3>{{ service.title }}</h3>
+
+                <p class="service-description">
+                    {{ service.description }}
+                </p>
+
+                <div class="technology-list">
+                    @for (technology of service.technologies; track technology) {
+                    <span>{{ technology }}</span>
+                    }
+                </div>
+
+                <div class="card-bottom">
+                    <span>Explore service</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </article>
+            }
+
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="services-bottom">
+            <p>Have a project or an idea in mind?</p>
+
+            <a href="#contact">
+                Let's discuss your project
+                <span>↗</span>
+            </a>
+        </div>
+
+    </div>
+</section>

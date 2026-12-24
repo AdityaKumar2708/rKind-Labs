@@ -1,0 +1,180 @@
+<footer class="footer" id="contact">
+
+    <div class="footer-container">
+
+        <!-- Contact Section -->
+        <div class="footer-top">
+
+            <div class="footer-intro">
+                <div class="section-label">
+                    <span></span>
+                    GET IN TOUCH
+                </div>
+
+                <h2>
+                    Have an idea?
+                    <span>Let's build it.</span>
+                </h2>
+
+                <p>
+                    Have a project in mind or looking for the right technology partner?
+                    Tell us what you're planning. Let's make it happen.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://www.instagram.com/rkindlabs/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram" class="social-link">
+                        <span>ig</span>
+                        Instagram
+                        <span class="social-arrow">↗</span>
+                    </a>
+
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"
+                        class="social-link">
+                        <span class="x-icon">𝕏</span>
+                        X
+                        <span class="social-arrow">↗</span>
+                    </a>
+
+                    <span class="social-link coming-soon">
+                        <span>in</span>
+                        LinkedIn
+                        <small>Coming soon</small>
+                    </span>
+
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-card">
+
+                <div class="form-heading">
+                    <h3>Start a conversation</h3>
+                    <p>Share a few details about your project.</p>
+                </div>
+
+                @if (!submitted) {
+                <form #contactForm="ngForm" (ngSubmit)="onSubmit()">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="contact-name">Your Name *</label>
+                            <input id="contact-name" type="text" name="name" [(ngModel)]="formData.name"
+                                placeholder="Enter your name" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-email">Email Address *</label>
+                            <input id="contact-email" type="email" name="email" [(ngModel)]="formData.email"
+                                placeholder="you@example.com" required email />
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-service">Service Interested In *</label>
+
+                        <select id="contact-service" name="service" [(ngModel)]="formData.service" required>
+                            <option value="" disabled>Select a service</option>
+                            <option value="Android App Development">Android App Development</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Backend & API Development">Backend & API Development</option>
+                            <option value="Business Automation">Business Automation</option>
+                            <option value="Other">Other / Not Sure</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message">Project Details *</label>
+
+                        <textarea id="contact-message" name="message" [(ngModel)]="formData.message"
+                            placeholder="Tell us a little about your idea..." rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button" [disabled]="!contactForm.valid">
+                        Send Inquiry
+                        <span>↗</span>
+                    </button>
+
+                    <p class="form-note">
+                        We'll use these details to get back to you about your inquiry.
+                    </p>
+
+                </form>
+                } @else {
+                <div class="success-message">
+                    <span class="success-icon">✓</span>
+                    <h3>Thank you!</h3>
+                    <p>Your details are ready. Inquiry submission will be enabled when Firebase is connected.</p>
+                </div>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- Footer Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Footer Main -->
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="brand">
+                    <img src="/assets/rKind-logo.jpeg" alt="rKind Labs" />
+                </a>
+
+                <p>
+                    Building digital solutions that help businesses
+                    work smarter, grow faster and scale confidently.
+                </p>
+
+                <span class="brand-tagline">
+                    BUILD · AUTOMATE · SCALE
+                </span>
+
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#careers">Careers</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Our Services</h4>
+                <a href="#services">Android Development</a>
+                <a href="#services">Web Development</a>
+                <a href="#services">Backend & APIs</a>
+                <a href="#services">Business Automation</a>
+            </div>
+
+            <div class="footer-links contact-details">
+                <h4>Contact</h4>
+                <a href="mailto:hello@rkindlabs.in">hello@rkindlabs.in</a>
+                <span>India</span>
+                <a href="#contact">Send an Inquiry ↗</a>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>© {{ currentYear }} rKind Labs. All rights reserved.</p>
+
+            <span>Designed & built with purpose.</span>
+
+            <a href="#home" class="back-to-top">
+                Back to top ↑
+            </a>
+        </div>
+
+    </div>
+
+</footer>

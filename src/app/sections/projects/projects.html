@@ -1,0 +1,192 @@
+<section class="projects-section" id="projects">
+    <div class="projects-container">
+
+        <!-- Heading -->
+        <div class="section-label">
+            <span></span>
+            OUR WORK
+        </div>
+
+        <div class="projects-heading">
+            <div>
+                <h2>
+                    Ideas turned into
+                    <span class="gradient-text">digital products.</span>
+                </h2>
+            </div>
+
+            <p>
+                A selection of applications and software solutions
+                built to solve practical problems through technology.
+            </p>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="projects-grid">
+
+            @for (project of projects; track project.number) {
+            <article class="project-card">
+
+                <div class="project-preview" [ngClass]="project.theme">
+
+                    <div class="preview-top">
+                        <span>PROJECT / {{ project.number }}</span>
+                        <span class="preview-arrow">↗</span>
+                    </div>
+
+                    <div class="preview-center">
+                        <div class="preview-symbol">
+                            {{ project.name.charAt(0) }}
+                        </div>
+
+                        <h3>{{ project.name }}</h3>
+                        <span>{{ project.category }}</span>
+                    </div>
+
+                    <div class="preview-bottom">
+                        <span>rKind Labs</span>
+                        <span>BUILD · AUTOMATE · SCALE</span>
+                    </div>
+
+                </div>
+
+                <div class="project-info">
+
+                    <div class="project-meta">
+                        <span>{{ project.category }}</span>
+
+                        <span class="project-status" [ngClass]="project.status.toLowerCase()">
+                            {{ project.status }}
+                        </span>
+                    </div>
+
+                    <h3>{{ project.name }}</h3>
+
+                    <p>{{ project.description }}</p>
+
+                    <div class="project-technologies">
+                        @for (tech of project.technologies; track tech) {
+                        <span>{{ tech }}</span>
+                        }
+                    </div>
+
+                    <button type="button" class="project-details-button" (click)="openProject(project)">
+                        View Details
+                        <span>↗</span>
+                    </button>
+
+                </div>
+
+            </article>
+            }
+
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="projects-bottom">
+            <p>Have an idea worth building?</p>
+
+            <a href="#contact">
+                Let's build something
+                <span>↗</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECT DETAILS MODAL -->
+@if (selectedProject; as project) {
+
+<div class="project-modal-backdrop" (click)="closeProject()">
+
+    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"
+        (click)="$event.stopPropagation()">
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+
+            <div>
+                <span class="modal-label">
+                    PROJECT / {{ project.number }}
+                </span>
+
+                <h2 id="project-modal-title">
+                    {{ project.name }}
+                </h2>
+            </div>
+
+            <button type="button" class="modal-close" aria-label="Close project details" (click)="closeProject()">
+                ×
+            </button>
+
+        </div>
+
+        <!-- Project Preview -->
+        <div class="modal-preview" [ngClass]="project.theme">
+
+            <div class="modal-preview-symbol">
+                {{ project.name.charAt(0) }}
+            </div>
+
+            <h3>{{ project.name }}</h3>
+            <span>{{ project.category }}</span>
+
+        </div>
+
+        <!-- Project Information -->
+        <div class="modal-body">
+
+            <div class="modal-status-row">
+                <span class="modal-section-label">PROJECT STATUS</span>
+
+                <span class="project-status" [ngClass]="project.status.toLowerCase()">
+                    {{ project.status }}
+                </span>
+            </div>
+
+            <div class="modal-description">
+                <h3>About this project</h3>
+                <p>{{ project.description }}</p>
+            </div>
+
+            <div class="modal-technologies">
+                <h3>Technologies used</h3>
+
+                <div class="project-technologies">
+                    @for (tech of project.technologies; track tech) {
+                    <span>{{ tech }}</span>
+                    }
+                </div>
+            </div>
+
+            <!-- Future Screenshot Gallery -->
+            <div class="modal-gallery">
+                <h3>Project Gallery</h3>
+
+                <div class="gallery-placeholder">
+                    <span class="gallery-icon">▧</span>
+                    <strong>Project screenshots coming soon</strong>
+                    <p>
+                        Project images will be added and managed
+                        through the rKind Labs Admin App.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer">
+            <span>rKind Labs · BUILD · AUTOMATE · SCALE</span>
+
+            <button type="button" (click)="closeProject()">
+                Close Details
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+}

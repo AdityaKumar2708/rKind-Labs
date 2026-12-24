@@ -1,0 +1,350 @@
+<section class="careers-section" id="careers">
+    <div class="careers-container">
+
+        <!-- Heading -->
+        <div class="section-label">
+            <span></span>
+            CAREERS AT RKIND LABS
+        </div>
+
+        <div class="careers-heading">
+            <div>
+                <h2>
+                    Build your future.
+                    <span class="gradient-text">Build with us.</span>
+                </h2>
+            </div>
+
+            <p>
+                Work on meaningful technology, solve interesting problems
+                and grow alongside people who love building things.
+            </p>
+        </div>
+
+        <!-- Career Banner -->
+        <div class="career-banner">
+            <div class="banner-content">
+                <span class="banner-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+                <h3>Good ideas need great people.</h3>
+                <p>
+                    We value curiosity, practical thinking and a willingness
+                    to keep learning. Find a role where you can make an impact.
+                </p>
+            </div>
+
+            <div class="banner-decoration">
+                <span class="decoration-circle circle-one"></span>
+                <span class="decoration-circle circle-two"></span>
+                <span class="decoration-symbol">✳</span>
+            </div>
+        </div>
+
+        <!-- Job Listings -->
+        <div class="jobs-heading">
+            <div>
+                <span class="jobs-eyebrow">OPPORTUNITIES</span>
+                <h3>Explore open roles</h3>
+            </div>
+
+            <span class="jobs-count">
+                {{ jobs.length }} {{ jobs.length === 1 ? 'position' : 'positions' }}
+            </span>
+        </div>
+
+        @if (jobs.length > 0) {
+
+        <div class="jobs-list">
+
+            @for (job of jobs; track job.id) {
+            <article class="job-card">
+
+                <div class="job-main">
+
+                    <div class="job-number">{{ job.id }}</div>
+
+                    <div class="job-content">
+
+                        <div class="job-department">
+                            {{ job.department }}
+                        </div>
+
+                        <h4>{{ job.title }}</h4>
+
+                        <p>{{ job.description }}</p>
+
+                        <div class="job-skills">
+                            @for (skill of job.skills; track skill) {
+                            <span>{{ skill }}</span>
+                            }
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="job-details">
+                    <span>
+                        <span class="detail-icon">◷</span>
+                        {{ job.type }}
+                    </span>
+
+                    <span>
+                        <span class="detail-icon">⌖</span>
+                        {{ job.mode }}
+                    </span>
+
+                    <span>
+                        <span class="detail-icon">▤</span>
+                        {{ job.experience }}
+                    </span>
+                </div>
+
+                <div class="job-actions">
+
+                    <button type="button" class="details-button" (click)="openDetails(job)">
+                        View Details
+                    </button>
+
+                    <button type="button" class="apply-button" (click)="openApplication(job)">
+                        Apply Now
+                        <span>↗</span>
+                    </button>
+
+                </div>
+
+            </article>
+            }
+
+        </div>
+
+        } @else {
+
+        <!-- No Openings -->
+        <div class="no-openings">
+            <div class="no-openings-icon">✳</div>
+            <h3>No current openings</h3>
+            <p>
+                We don't have any active job openings right now.
+                Please check again later or send us a general application.
+            </p>
+            <a href="#contact">
+                Contact Us
+                <span>↗</span>
+            </a>
+        </div>
+
+        }
+
+        <!-- General Application -->
+        <div class="general-application">
+            <div>
+                <h4>Don't see the right role?</h4>
+                <p>
+                    We're always interested in connecting with people
+                    who are passionate about technology.
+                </p>
+            </div>
+
+            <a href="#contact">
+                Get in touch
+                <span>↗</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- JOB DETAILS MODAL -->
+@if (activeModal === 'details' && selectedJob; as job) {
+
+<div class="career-modal-backdrop" (click)="closeModal()">
+
+    <div class="career-modal" role="dialog" aria-modal="true" aria-labelledby="job-modal-title"
+        (click)="$event.stopPropagation()">
+
+        <div class="career-modal-header">
+
+            <div>
+                <span class="modal-eyebrow">
+                    {{ job.department }}
+                </span>
+
+                <h2 id="job-modal-title">{{ job.title }}</h2>
+            </div>
+
+            <button type="button" class="modal-close" aria-label="Close" (click)="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-job-meta">
+            <span>◷ {{ job.type }}</span>
+            <span>⌖ {{ job.mode }}</span>
+            <span>▤ {{ job.experience }}</span>
+            <span>◎ {{ job.location }}</span>
+        </div>
+
+        <div class="career-modal-body">
+
+            <div class="modal-content-section">
+                <h3>About the role</h3>
+                <p>{{ job.description }}</p>
+            </div>
+
+            <div class="modal-content-section">
+                <h3>Responsibilities</h3>
+                <ul>
+                    @for (item of job.responsibilities; track item) {
+                    <li>{{ item }}</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="modal-content-section">
+                <h3>Requirements</h3>
+                <ul>
+                    @for (item of job.requirements; track item) {
+                    <li>{{ item }}</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="modal-content-section">
+                <h3>Skills and technologies</h3>
+
+                <div class="job-skills">
+                    @for (skill of job.skills; track skill) {
+                    <span>{{ skill }}</span>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <div class="career-modal-footer">
+            <span>Interested in this opportunity?</span>
+
+            <button type="button" class="apply-button" (click)="openApplication(job)">
+                Apply Now ↗
+            </button>
+        </div>
+
+    </div>
+
+</div>
+}
+
+<!-- APPLICATION MODAL -->
+@if (activeModal === 'apply' && selectedJob; as job) {
+
+<div class="career-modal-backdrop" (click)="closeModal()">
+
+    <div class="career-modal application-modal" role="dialog" aria-modal="true"
+        aria-labelledby="application-modal-title" (click)="$event.stopPropagation()">
+
+        <div class="career-modal-header">
+
+            <div>
+                <span class="modal-eyebrow">JOB APPLICATION</span>
+                <h2 id="application-modal-title">{{ job.title }}</h2>
+                <p>Submit your details for this opportunity.</p>
+            </div>
+
+            <button type="button" class="modal-close" aria-label="Close" (click)="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        @if (!applicationSubmitted) {
+
+        <form class="application-form" (submit)="submitApplication($event)">
+
+            <div class="form-field">
+                <label for="applicant-name">Full Name *</label>
+                <input id="applicant-name" type="text" name="name" [(ngModel)]="application.name" required
+                    placeholder="Enter your full name">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-field">
+                    <label for="applicant-email">Email Address *</label>
+                    <input id="applicant-email" type="email" name="email" [(ngModel)]="application.email" required
+                        placeholder="you@example.com">
+                </div>
+
+                <div class="form-field">
+                    <label for="applicant-phone">Phone Number *</label>
+                    <input id="applicant-phone" type="tel" name="phone" [(ngModel)]="application.phone" required
+                        pattern="[0-9+\-\s()]{7,20}" placeholder="+91 98765 43210">
+                </div>
+
+            </div>
+
+            <div class="form-field">
+                <label for="applicant-resume">Resume (PDF) *</label>
+
+                <label class="resume-upload" for="applicant-resume">
+                    <span class="resume-upload-icon">↑</span>
+
+                    <span>
+                        <strong>
+                            {{ selectedResumeName || 'Choose your resume' }}
+                        </strong>
+                        <small>PDF format only</small>
+                    </span>
+                </label>
+
+                <input id="applicant-resume" class="file-input" type="file" accept=".pdf,application/pdf" required
+                    (change)="onResumeSelected($event)">
+            </div>
+
+            <div class="form-field">
+                <label for="applicant-cover">Cover Letter</label>
+                <textarea id="applicant-cover" name="coverLetter" [(ngModel)]="application.coverLetter" rows="4"
+                    placeholder="Tell us briefly about yourself...">
+                        </textarea>
+            </div>
+
+            <p class="form-note">
+                Application submission will be enabled after backend integration.
+                Your details are not sent or stored at this stage.
+            </p>
+
+            <div class="application-actions">
+                <button type="button" class="cancel-button" (click)="closeModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="apply-button">
+                    Preview Application
+                    <span>↗</span>
+                </button>
+            </div>
+
+        </form>
+
+        } @else {
+
+        <div class="application-preview-message">
+            <div class="success-icon">✓</div>
+            <h3>Application form completed</h3>
+            <p>
+                This is a UI preview. Your application has not been
+                submitted or saved. Online applications will be enabled
+                after backend integration.
+            </p>
+
+            <button type="button" class="apply-button" (click)="closeModal()">
+                Close
+            </button>
+        </div>
+
+        }
+
+    </div>
+
+</div>
+}

@@ -1,0 +1,50 @@
+<header class="header">
+    <div class="header-container">
+
+        <!-- Logo -->
+        <a href="#home" class="brand" (click)="onNavClick('home')">
+            <img src="/assets/rKind-logo.jpeg" alt="rKind Labs Logo" class="brand-logo" />
+
+            <span class="brand-text">
+                <span class="brand-name">rKind Labs</span>
+                <span class="brand-tagline">Tech & Software Solutions</span>
+            </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav">
+            <a *ngFor="let link of navLinks" [href]="link.href" [class.active]="activeSection === link.id"
+                (click)="onNavClick(link.id)">
+                {{ link.label }}
+            </a>
+        </nav>
+
+        <!-- Contact Button -->
+        <a href="#contact" class="contact-button">
+            Let's Talk
+            <span>↗</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen"
+            aria-label="Toggle navigation menu">
+            <span [class.open]="isMenuOpen"></span>
+            <span [class.open]="isMenuOpen"></span>
+            <span [class.open]="isMenuOpen"></span>
+        </button>
+
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" [class.show]="isMenuOpen">
+        <a *ngFor="let link of navLinks" [href]="link.href" [class.active]="activeSection === link.id"
+            (click)="onNavClick(link.id)">
+            {{ link.label }}
+            <span>↗</span>
+        </a>
+
+        <a href="#contact" class="mobile-contact" (click)="closeMenu()">
+            Let's Talk ↗
+        </a>
+    </nav>
+</header>
