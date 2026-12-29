@@ -1,5 +1,5 @@
-
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 
 import { Header } from './layouts/header/header';
 import { Hero } from './layouts/hero/hero';
@@ -14,6 +14,7 @@ import { Careers } from './sections/careers/careers';
   selector: 'app-root',
   standalone: true,
   imports: [
+    RouterOutlet,
     Header,
     Hero,
     About,
@@ -25,4 +26,6 @@ import { Careers } from './sections/careers/careers';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App { }
+export class App {
+  router = inject(Router);
+}

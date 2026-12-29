@@ -1,3 +1,6 @@
+@if (router.url.startsWith('/calculator')) {
+<router-outlet />
+} @else {
 <app-header />
 
 <main>
@@ -9,3 +12,4 @@
 </main>
 
 <app-footer />
+}

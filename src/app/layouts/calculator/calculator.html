@@ -1,0 +1,121 @@
+<div class="calculator-page">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="page-heading">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> rKind Labs <span class="eyebrow-divider">/</span> Project
+            Estimator</div>
+
+        <button class="back-button" routerLink="/" type="button">
+            <span>←</span> Back to rKind Labs
+        </button>
+        <div class="heading-row">
+            <div>
+                <h1>Build your <span>digital solution.</span></h1>
+                <p>Select the services you need. Your project estimate updates instantly.</p>
+            </div>
+            <div class="heading-mark"><span>rK</span><i></i></div>
+        </div>
+    </header>
+    <section class="toolbar">
+        <label class="search-box"><span class="search-symbol">⌕</span><input type="search" [(ngModel)]="searchTerm"
+                placeholder="Search services, features or integrations…"
+                aria-label="Search services"><kbd>SEARCH</kbd></label>
+        <button class="filter-toggle" type="button" (click)="showFilters=!showFilters"
+            [class.active]="showFilters"><span>☷</span> Filters <b>{{showFilters?'−':'+'}}</b></button>
+    </section>
+    <nav class="category-filter" [class.expanded]="showFilters"><button *ngFor="let c of categories"
+            (click)="activeCategory=c" [class.active]="activeCategory===c">{{c}}</button></nav>
+    <div class="content-grid">
+        <section class="service-area">
+            <div class="section-top">
+                <div>
+                    <div class="section-kicker">SERVICE CATALOG</div>
+                    <h2>Choose what you need <span class="result-count">{{filteredServices.length}}</span></h2>
+                </div><button class="clear-link" (click)="clearSelection()" [disabled]="!totalSelected">Clear
+                    selection</button>
+            </div>
+            <div class="service-list" *ngIf="filteredServices.length; else empty">
+                <article class="service-row" *ngFor="let s of filteredServices" [class.selected]="isSelected(s.id)">
+                    <button class="service-info" (click)="openDetails(s)"><span class="service-icon">◇</span><span
+                            class="service-copy"><strong>{{s.name}}</strong><small>{{s.summary}}</small><span
+                                class="service-meta">{{s.category}} · {{s.billing}} <span class="info-label">Details
+                                    ↗</span></span></span></button>
+                    <div class="service-action"><strong
+                            class="price">{{formatPrice(s.price)}}{{s.billing==='Monthly'?'/mo':''}}</strong><button
+                            class="add-button" (click)="toggleService(s)"
+                            [class.added]="isSelected(s.id)"><span>{{isSelected(s.id)?'✓':'+'}}</span>{{isSelected(s.id)?'Added':'Add'}}</button>
+                    </div>
+                </article>
+            </div>
+            <ng-template #empty>
+                <div class="empty-state"><span>⌕</span>
+                    <h3>No matching services</h3>
+                    <p>Try another search or category.</p>
+                </div>
+            </ng-template>
+        </section>
+        <aside class="estimate-card">
+            <div class="estimate-card-head">
+                <div class="section-kicker">YOUR ESTIMATE</div>
+                <div class="estimate-icon">↗</div>
+            </div>
+            <h3>Project summary</h3>
+            <p class="estimate-subtitle">Your selected scope, in one place.</p>
+            <div class="selected-count"><span class="count-bubble">{{totalSelected}}</span>{{totalSelected===1?'service
+                selected':'services selected'}}</div>
+            <div class="selected-list" *ngIf="selectedServices.length; else none">
+                <div class="selected-item" *ngFor="let s of selectedServices"><span
+                        class="selected-name">{{s.name}}<small>{{s.billing}}</small></span><strong>{{formatPrice(s.price)}}<small
+                            *ngIf="s.billing==='Monthly'">/mo</small></strong><button
+                        (click)="toggleService(s)">×</button></div>
+            </div>
+            <ng-template #none>
+                <div class="no-selection"><span>＋</span>
+                    <p>Your project list is empty.<br>Start by adding a service.</p>
+                </div>
+            </ng-template>
+            <div class="estimate-total">
+                <div class="total-line"><span>One-time estimate</span><strong>{{formatPrice(oneTimeTotal)}}</strong>
+                </div>
+                <div class="total-line monthly"><span>Recurring
+                        monthly</span><strong>{{formatPrice(monthlyTotal)}}<small>/mo</small></strong></div>
+            </div>
+            <button class="pdf-button" (click)="downloadPdf()" [disabled]="!totalSelected"><span>↓</span> Download
+                premium estimate <b>↗</b></button>
+            <div class="estimate-foot"><span class="secure-dot"></span> Indicative pricing · Scope confirmation required
+            </div>
+        </aside>
+    </div>
+    <footer class="calculator-footer">
+        <div><span class="footer-brand">rKind<span> Labs</span></span><span class="footer-divider">/</span> Software ·
+            Apps · Automation</div>
+        <p>Thoughtfully engineered. Built for business.</p>
+    </footer>
+    <div class="sheet-backdrop" *ngIf="detailsService" (click)="closeDetails()">
+        <section class="detail-sheet" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+            <div class="sheet-handle"></div><button class="sheet-close" (click)="closeDetails()">×</button>
+            <div class="section-kicker">{{detailsService.category}}</div>
+            <h2>{{detailsService.name}}</h2>
+            <p class="sheet-summary">{{detailsService.summary}}</p>
+            <div class="sheet-price">{{formatPrice(detailsService.price)}}
+                <small>{{detailsService.billing==='Monthly'?'per month':'one-time estimate'}}</small>
+            </div>
+            <div class="sheet-section">
+                <h3><span class="sheet-check">✓</span> What we provide</h3>
+                <ul>
+                    <li *ngFor="let x of detailsService.includes">{{x}}</li>
+                </ul>
+            </div>
+            <div class="sheet-section client-section">
+                <h3><span class="sheet-user">↗</span> What we need from you</h3>
+                <ul>
+                    <li *ngFor="let x of detailsService.clientNeeds">{{x}}</li>
+                </ul>
+            </div>
+            <div class="sheet-note" *ngFor="let x of detailsService.notes"><span>i</span>{{x}}</div><button
+                class="sheet-add"
+                (click)="toggleService(detailsService);closeDetails()">{{isSelected(detailsService.id)?'Remove from
+                estimate':'Add to my estimate'}} <span>＋</span></button>
+        </section>
+    </div>
+</div>
