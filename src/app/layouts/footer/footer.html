@@ -93,9 +93,9 @@
                             placeholder="Tell us a little about your idea..." rows="4" required></textarea>
                     </div>
 
-                    <button type="submit" class="submit-button" [disabled]="!contactForm.valid">
-                        Send Inquiry
-                        <span>↗</span>
+                    <button type="submit" class="submit-button" [disabled]="!contactForm.valid || submitting">
+                        {{ submitting ? 'Sending...' : 'Send Inquiry' }}
+                        <span>{{ submitting ? '...' : '↗' }}</span>
                     </button>
 
                     <p class="form-note">
